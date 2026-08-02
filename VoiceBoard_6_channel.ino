@@ -27,14 +27,14 @@
 
 // CV voltages CC number
 
-#define EFFECT_POT1 1
-#define EFFECT_POT2 2
-#define EFFECT_POT3 3
-#define EFFECT_MIX 4
-#define NOISE_LEVEL 5
-#define FILTER_LFO3 6
-#define AMP_LFO3 7
-#define EG_DEPTH 8
+#define EFFECT_POT1 41
+#define EFFECT_POT2 42
+#define EFFECT_POT3 43
+#define EFFECT_MIX 44
+#define NOISE_LEVEL 45
+#define FILTER_LFO3 46
+#define AMP_LFO3 47
+#define EG_DEPTH 48
 
 #define VCF_ATTACK 9
 #define VCF_DECAY 10
@@ -51,8 +51,9 @@
 #define FILTER_RES 20
 #define LFO3_RATE 21
 #define LFO3_WAVE 22
-// 23
-// 24
+#define VOLUME 23
+
+
 
 // Switches CC number
 
@@ -68,9 +69,9 @@
 #define NOISE_SOURCE 72
 #define AMP_LOOP_BIT1 73
 #define AMP_LOOP_BIT0 74
-// 75
-// 76
-// 77
+#define VCF_ENV_PUNCH 75
+#define AMP_ENV_PUNCH 76
+#define LFO3_SYNC 77
 // 78
 // 79
 
@@ -89,8 +90,8 @@
 
 // --- MIDI channels to listen on (1–16). Set MIDI_CHANNEL_B to
 //     0 to disable the second channel.
-static const uint8_t MIDI_CHANNEL_A = 1;
-static const uint8_t MIDI_CHANNEL_B = 2;   // set to 0 to disable
+static const uint8_t MIDI_CHANNEL_A = 10;
+static const uint8_t MIDI_CHANNEL_B = 0;   // set to 0 to disable
 
 // --- DAC8568 SPI chip-select pins (one per IC)
 //     D8/D9/D10 are SCK/MISO/MOSI on this board — keep them free for SPI.
@@ -142,10 +143,10 @@ static const DacMapping CC_TO_DAC[24] = {
   /* ch 16 */  { FILTER1_LEVEL,  DAC_5V0 },
   /* ch 17 */  { FILTER2_LEVEL,  DAC_5V0 },
   /* ch 18 */  { FILTER_CUTOFF,  DAC_5V0 },
-  /* ch 19 */  { FILTER_RES,     DAC_5V0 },
+  /* ch 19 */  { FILTER_RES,     DAC_3V3 },
   /* ch 20 */  { LFO3_RATE,      DAC_5V0 },
   /* ch 21 */  { LFO3_WAVE,      DAC_5V0 },
-  /* ch 22 */  { 255,            DAC_5V0 },
+  /* ch 22 */  { VOLUME,         DAC_2V0 },
   /* ch 23 */  { 255,            DAC_5V0 },
 };
 
@@ -156,7 +157,7 @@ static const DacMapping CC_TO_DAC[24] = {
 //     Values in between are treated as HIGH if >= GATE_THRESHOLD.
 static const uint8_t CC_TO_GATE[24] = {
   FILTER_POLE, EG_INVERT, FILTER_LIN_LOG, AMP_LIN_LOG, FILTER_VELOCITY, AMP_VELOCITY, FILTER_LOOP_BIT1, FILTER_LOOP_BIT0,
-  NOISE_SOURCE, AMP_LOOP_BIT1, AMP_LOOP_BIT0, 75, 76, 77, 78, 79,
+  NOISE_SOURCE, AMP_LOOP_BIT1, AMP_LOOP_BIT0, VCF_ENV_PUNCH, AMP_ENV_PUNCH, LFO3_SYNC, 78, 79,
   FILTER_A, FILTER_B, FILTER_C, 83, MULTIPLIER_BIT2, MULTIPLIER_BIT1, MULTIPLIER_BIT0, LFO3_ALT
 };
 static const uint8_t GATE_THRESHOLD = 64;   // CC >= this → gate HIGH
